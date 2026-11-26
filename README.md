@@ -1,15 +1,43 @@
 # Voice FX Studio
 
-Turn a line of dialogue into an airport announcement, a walkie-talkie exchange,
-or a whisper in a crowded room. Voice FX Studio is an offline editor for
-building scenes around a voice: record a take, shape how it sounds, place it
-on a timeline, and export the mix as MP3 or WAV.
+A voice editor that runs offline in the browser. Record or import a voice,
+change it with effects, place it over background sounds, and export the result
+as MP3 or WAV. It runs locally with no server and no upload: the whole app is
+one HTML file you open in Chrome or Edge.
 
-**[Download Voice FX Studio](https://github.com/MarcoGlz33/VoiceFX-Studio/releases/latest)** · [Choose an edition](#choose-an-edition) · [Make your first mix](#make-your-first-mix)
+**[Download Voice FX Studio](https://github.com/MarcoGlz33/VoiceFX-Studio/releases/latest)** · [What it does](#what-it-does) · [Choose an edition](#choose-an-edition) · [Make your first mix](#make-your-first-mix)
 
-![The Full edition with Airport PA System selected: a sample voice on the timeline, one background sound, and the announcement's filter controls.](docs/airport-pa.png)
+![The Full edition: two voices on the timeline and some of the background sounds.](docs/studio-overview.png)
 
-*One sample voice, one preset: Airport PA System adds the three-note chime, a loudspeaker filter, and terminal ambience.*
+*Two voices on the timeline, with Coffee Shop and Rainy Day playing underneath.*
+
+## What it does
+
+- **Voice and character:** male and female target voices, cartoons and
+  creatures, animals, pitch, formant, speed, vibrato, robot, whisper,
+  bitcrusher.
+- **Expression:** emotions (sad, yelling, excited, whispering, calm, ...),
+  pitch and pace, breathiness, shakiness. Can apply to the whole voice or a
+  part of it.
+- **Effects:** radios and broadcasts (walkie-talkie, police dispatch, air
+  traffic control, mission control), phones and calls, microphones and
+  devices (USB mic, laptop mic, VHS camcorder, smart speaker), PA systems
+  (airport, subway, supermarket), old media (gramophone, wax cylinder,
+  cassette).
+- **Space:** reverbs and echoes — cathedral, bathroom, car, hangar, cavern,
+  phone booth, and more.
+- **Backgrounds:** up to 10 sounds at once, with levels, fades, and ducking
+  under the voice. Places like coffee shop, ocean beach, thunderstorm,
+  stadium crowd, passenger train, subway platform, hospital hallway, office,
+  forest, campfire, plus extra sounds like a dog barking, keyboard typing,
+  phone ringing, a siren, a heart monitor, a ticking clock.
+- **Timeline:** stack up to 6 voices, move and trim their clips, split and
+  copy them. Voices can be somewhere else: another room, another place.
+- **Export:** MP3 (128–320 kbps) or WAV (16/24-bit), stereo or mono, 44.1 or
+  48 kHz, loudness matched to −14 / −16 / −19 / −23 LUFS. Export the mix, one
+  voice, or everything as a ZIP.
+- **Sessions and presets:** save a session (with its recordings) or a
+  settings preset, share presets as files.
 
 ## Choose an edition
 
@@ -27,12 +55,20 @@ and you don't need Node.js to run the editor.
 
 ## Make your first mix
 
-Try the airport announcement pictured above. No microphone is needed.
+No microphone is needed — the app loads a sample voice so you can try
+everything right away.
 
-1. **Start with a take.** Open the studio and press **Space** to hear the built-in sample voice. To use your own line, press **Record** or choose **Import file** in the **Source** tab.
-2. **Put it over the PA.** Open **Effect** and select **Airport PA System**. Press **Space** again: you'll hear the chime before the voice and the terminal behind it. Switch between **Original** and **Processed** to compare.
-3. **Make it yours.** Open **Background** to lower the terminal noise, or try an **Expression** to change the delivery. To turn the announcement into a conversation, choose **Add voice** and drag the second clip to where it should answer.
-4. **Keep the result.** Choose MP3 or WAV in **Output**, then **Export**. To keep editing later, save a **session**; to reuse the same effects with a different recording, save a **preset** instead.
+1. **Start with a take.** Press **Space** to hear the sample voice, press
+   **Record** to use your own, or drop an audio file on the window.
+2. **Stack layers.** Pick a **Character** or **Expression**, an **Effect**, a
+   **Space**, and any **Background** sounds. Press **Space** to listen, and
+   switch between **Original** and **Processed** to compare.
+3. **Adjust.** Every layer's settings are on the right. Drag an effect's bar
+   on the timeline to make it apply to part of the voice only. **Add voice**
+   puts a second person on the timeline, and can put them somewhere else.
+4. **Keep the result.** Choose MP3 or WAV in **Output**, then **Export**.
+   Save a **session** to keep editing later, or a **preset** to reuse the
+   same settings on a different recording.
 
 ## Using the AI tools
 
