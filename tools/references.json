@@ -1,0 +1,16 @@
+{
+  "_note": "Real recordings used only as measurement targets for the procedural sounds (tools/fit-sounds.js). They are downloaded into refs/ (git-ignored) and are NOT bundled into VoiceFX.html. Only CC0 / public-domain sources.",
+  "references": [
+    {
+      "scene": "dog-barking",
+      "type": "events",
+      "title": "Barking Dog Inside",
+      "source": "BigSoundBank",
+      "author": "Joseph SARDIN",
+      "license": "CC0 1.0",
+      "page": "https://bigsoundbank.com/barking-dog-inside-s0112.html",
+      "download": "https://bigsoundbank.com/UPLOAD/bwf-en/0112.wav",
+      "file": "refs/bsb/0112.wav"
+    }
+  ]
+}

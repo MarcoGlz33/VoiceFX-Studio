@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice FX Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-area">Skip to the timeline and layers</a>
+  <!-- Icon set (inline so the app works offline from file://) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M7 8v8M11 4v16M15 7v10M19 10v4M21.5 12h0"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.6A1 1 0 0 0 8 5.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.5" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="3.5" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 3 3 3-3 3M4 11v-1a4 4 0 0 1 4-4h12M7 21l-3-3 3-3M20 13v1a4 4 0 0 1-4 4H4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5.5 6.5 9H3.5v6h3l4.5 3.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M18 21 12 16.5 6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 19 16.5M8.6 15.6 19 7.5"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="15.5" rx="2.5"/><path d="M9 5V3.8h6V5M9 11h6M9 14.5h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.2a1.5 1.5 0 0 0 1.5 1.3h6a1.5 1.5 0 0 0 1.5-1.3l1-12.2M10.2 10.5v6.5M13.8 10.5v6.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7zM18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4.5 6h15M4.5 10.5h15M4.5 15h10M4.5 19.5h6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 16.5h-8.5l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6.5A1.5 1.5 0 0 1 5 5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Toolbar: transport in the middle, main actions on the right -->
+    <header class="toolbar">
+      <div class="tb-left">
+        <button type="button" class="tbtn sidebar-toggle" id="btn-sidebar" aria-controls="sidebar" aria-expanded="false" title="Sessions and presets"><svg class="i"><use href="#i-bookmark"/></svg><span class="sr-only">Sessions and presets</span></button>
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true"><svg class="i"><use href="#i-wave"/></svg></span>
+          <span class="brand-name">Voice FX Studio</span>
+          <span class="edition-badge" id="edition-badge" hidden>Full edition</span>
+        </div>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <div class="doc" title="The session or preset you opened or saved last">
+          <span class="doc-name" id="mix-title">Untitled mix</span>
+          <span class="doc-state" id="mix-state"></span>
+        </div>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <div class="history" role="group" aria-label="Undo and redo">
+          <button type="button" class="tbtn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="i"><use href="#i-undo"/></svg></button>
+          <button type="button" class="tbtn" id="btn-redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg class="i i-flip"><use href="#i-undo"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tb-center" aria-label="Playback">
+        <button type="button" class="tbtn" id="btn-stop" title="Stop and go back to the start" aria-label="Stop"><svg class="i"><use href="#i-stop"/></svg></button>
+        <button type="button" class="playb" id="btn-play" title="Play / pause (Space)"><svg class="i" id="icon-play"><use href="#i-play"/></svg><span class="sr-only" id="label-play">Play</span></button>
+        <button type="button" class="tbtn" id="btn-loop" title="Loop playback" aria-label="Loop" aria-pressed="false"><svg class="i"><use href="#i-loop"/></svg></button>
+        <div class="lcd">
+          <span class="lcd-time" id="transport-time">0:00.0 / 0:00.0</span>
+          <div class="seg" id="btn-ab" role="group" aria-label="Compare with your original voice">
+            <button type="button" class="on" data-ab="processed" aria-pressed="true">Processed</button>
+            <button type="button" data-ab="original" aria-pressed="false">Original</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <button type="button" class="btn btn-record" id="btn-record" title="Record from the microphone (R)"><span class="rec-dot" aria-hidden="true"></span><span id="label-record">Record</span></button>
+        <button type="button" class="btn" id="btn-surprise" title="Pick a random combination of layers" aria-label="Surprise me"><svg class="i"><use href="#i-shuffle"/></svg><span>Surprise me</span></button>
+        <button type="button" class="btn btn-primary" id="btn-export" title="Render and download the mix with the Output settings"><svg class="i"><use href="#i-download"/></svg><span id="label-export">Export MP3</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Sidebar: your saved mixes -->
+      <div class="drawer-scrim" id="drawer-scrim"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Sessions and presets">
+        <!-- Sessions: the whole project (every voice's recording, effects, timing, places), saved in this browser -->
+        <div class="side-h"><span id="title-sessions">Sessions</span><span class="side-count" id="session-count"></span></div>
+        <div class="custom-preset-list" id="session-list"></div>
+        <div class="save-row">
+          <input type="text" id="session-name" class="text-input" placeholder="Name this session" aria-label="Session name">
+          <button type="button" class="btn btn-sm" id="btn-save-session" title="Save everything: every voice's recording, effects, timing and backgrounds">Save</button>
+        </div>
+        <div class="side-actions side-actions-3">
+          <button type="button" class="btn btn-sm" id="btn-new-session" title="Start again with one voice and no effects (Undo brings this one back)"><svg class="i"><use href="#i-plus"/></svg>New</button>
+          <button type="button" class="btn btn-sm" id="btn-open-session-file" title="Open a .vfxsession file"><svg class="i"><use href="#i-import"/></svg>Open file</button>
+          <button type="button" class="btn btn-sm" id="btn-save-session-file" title="Save this session as a .vfxsession file to keep or send"><svg class="i"><use href="#i-download"/></svg>Save file</button>
+          <input type="file" id="session-file-input" accept=".vfxsession,.json,application/json" hidden>
+        </div>
+        <p class="side-note" id="session-note">A session keeps everything, recordings included, so you can come back to it. Save file makes a copy to keep or send.</p>
+        <p class="side-note" id="storage-info"></p>
+        <div class="side-sep"></div>
+
+        <div class="side-h"><span id="title-my-presets">My presets</span><span class="side-count" id="custom-count"></span></div>
+        <div class="custom-preset-list" id="custom-preset-list"></div>
+        <div class="save-row">
+          <input type="text" id="custom-preset-name" class="text-input" placeholder="Name this mix" aria-label="Preset name">
+          <button type="button" class="btn btn-sm" id="btn-save-preset">Save</button>
+        </div>
+        <div class="side-actions">
+          <button type="button" class="btn btn-sm" id="btn-import-presets" title="Add presets from a .json file"><svg class="i"><use href="#i-import"/></svg>Import</button>
+          <button type="button" class="btn btn-sm" id="btn-export-presets" title="Save your presets as a .json file to share with coworkers"><svg class="i"><use href="#i-download"/></svg>Share</button>
+          <input type="file" id="presets-file-input" accept=".json,application/json" hidden>
+        </div>
+        <p class="side-note">A preset keeps the effects, not the recordings. With several voices it keeps every voice's effects and places, to use the same combo again. Share saves presets as a .json file coworkers can import.</p>
+
+        <div class="side-foot">
+          <div class="offline-pill" id="offline-badge"><svg class="i"><use href="#i-lock"/></svg><span>100% offline — audio never leaves this computer</span></div>
+          <div class="kbd-hint"><span><kbd>Space</kbd> Play / pause</span><span><kbd>R</kbd> Record</span><span><kbd>S</kbd> Split</span></div>
+          <button type="button" class="link-btn" id="btn-about"><svg class="i"><use href="#i-info"/></svg>About &amp; licenses</button>
+        </div>
+      </aside>
+
+      <!-- Center: what you hear, the layer tabs, and what to pick for the selected tab -->
+      <main class="center" id="main-area" tabindex="-1">
+        <section class="card preview" aria-label="What you hear">
+          <div class="preview-top">
+            <div class="chain" id="chain-flow" aria-label="Active layers"></div>
+            <div class="preview-actions">
+              <span class="status" id="status-text">Ready</span>
+              <span class="sr-only" id="sr-live" role="status" aria-live="polite"></span>
+              <button type="button" class="link-btn" id="btn-reset" title="Remove all layers and your changes (back to the dry voice)"><svg class="i"><use href="#i-undo"/></svg>Reset all</button>
+            </div>
+          </div>
+          <div class="browser-note" id="browser-note" role="alert" hidden>
+            <span id="browser-note-text"></span>
+            <button type="button" class="btn btn-sm" id="btn-browser-note-ok">OK</button>
+          </div>
+          <div class="first-run" id="first-run" hidden>
+            <div>
+              <b>Start here</b>
+              <ol>
+                <li><b>Record</b> (top right) or <b>import</b> a voice in the Source tab. A sample voice is loaded so you can try things now.</li>
+                <li>Pick a <b>Character</b>, an <b>Expression</b> or an <b>Effect</b> below, then a <b>Space</b> and <b>Background</b> sounds.</li>
+                <li>Press <kbd>Space</kbd> to listen and <b>Export</b> when you like it. <b>Add voice</b> stacks people talking at the same time.</li>
+              </ol>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-first-run-ok">Got it</button>
+          </div>
+          <!-- Timeline: one lane per stacked voice (built by app.js). Drag a voice to move it in time. -->
+          <div class="timeline" id="timeline">
+            <div class="tl-ruler"><span class="tl-ruler-pad"></span><canvas id="tl-ruler" title="Click to jump to a point" tabindex="0" role="slider" aria-label="Playhead" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00.0"></canvas></div>
+            <div class="tl-lanes" id="tl-lanes"></div>
+          </div>
+          <div class="tl-foot">
+            <button type="button" class="btn btn-sm" id="btn-add-voice" title="Add another voice that plays at the same time, with its own recording, character and effect"><svg class="i"><use href="#i-plus"/></svg>Add voice</button>
+            <button type="button" class="btn btn-sm" id="btn-dup-voice" title="Copy the selected voice (same recording and settings) to give it another character"><svg class="i"><use href="#i-copy"/></svg>Duplicate</button>
+            <button type="button" class="btn btn-sm ai-only" id="btn-tts" title="Type what a voice should say: it is spoken on this computer and added at the playhead" hidden><svg class="i"><use href="#i-chat"/></svg>Voice from text</button>
+            <span class="tl-clip-tools" role="group" aria-label="Clips">
+              <button type="button" class="btn btn-sm" id="btn-clip-split" title="Cut the selected voice in two at the playhead (S)"><svg class="i"><use href="#i-scissors"/></svg>Split</button>
+              <button type="button" class="btn btn-sm" id="btn-clip-copy" title="Copy the selected clip (Ctrl+C; Ctrl+X cuts it)"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+              <button type="button" class="btn btn-sm" id="btn-clip-paste" title="Paste the copied clip at the playhead, in its own voice (Ctrl+V)"><svg class="i"><use href="#i-paste"/></svg>Paste</button>
+              <button type="button" class="btn btn-sm" id="btn-clip-delete" title="Delete the selected clip (Delete)"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+            </span>
+            <span class="muted tl-hint" id="tl-hint"></span>
+          </div>
+          <div class="progress-wrap" id="export-progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="export-progress-fill"></div></div>
+            <span class="progress-text" id="export-progress-text">Preparing...</span>
+            <button type="button" class="link-btn export-cancel" hidden>Cancel</button>
+          </div>
+        </section>
+
+        <nav class="layer-tabs" id="layer-tabs" role="tablist" aria-label="Layers"></nav>
+
+        <!-- Source tab -->
+        <section class="pane" data-pane="source" id="pane-source" role="tabpanel" hidden>
+          <div class="card source-card drop-zone" id="drop-zone">
+            <div class="source-head">
+              <div>
+                <h2 id="source-title">Your voice</h2>
+                <p class="muted" id="source-info">No audio loaded</p>
+              </div>
+              <div class="source-actions">
+                <button type="button" class="btn" id="btn-demo-voice" title="Load a synthesized sample voice to try effects right away"><svg class="i"><use href="#i-speaker"/></svg>Sample voice</button>
+                <button type="button" class="btn" id="btn-import"><svg class="i"><use href="#i-import"/></svg>Import file…</button>
+                <input type="file" id="file-input" accept="audio/*,.wav,.mp3,.ogg,.webm,.m4a,.flac" hidden>
+              </div>
+            </div>
+            <div class="rec-status">
+              <span class="rec-timer" id="rec-timer">0:00.0</span>
+              <div class="meter-track" title="Microphone input level"><div class="meter-fill" id="rec-meter-fill"></div></div>
+              <span class="muted rec-hint">Press <b>Record</b> or <kbd>R</kbd> to record from the microphone</span>
+            </div>
+            <div class="source-wave"><canvas id="source-wave" aria-label="Recording waveform with the trim region" title="Drag the yellow handles to trim (or use Start and End below)"></canvas></div>
+            <div class="trim-row">
+              <div class="trim-control">
+                <label for="trim-start">Start</label>
+                <input type="range" id="trim-start" class="range" min="0" max="1" step="0.01" value="0">
+                <span class="num" id="trim-start-val">0.00 s</span>
+              </div>
+              <div class="trim-control">
+                <label for="trim-end">End</label>
+                <input type="range" id="trim-end" class="range" min="0" max="1" step="0.01" value="1">
+                <span class="num" id="trim-end-val">0.00 s</span>
+              </div>
+            </div>
+            <p class="clips-note" id="clips-note" hidden><span id="clips-note-text"></span> <button type="button" class="link-btn" id="clips-reset">Back to one clip</button></p>
+            <!-- AI edition: clean up the recording, write down what it says -->
+            <div class="ai-tools ai-only" id="ai-tools" hidden>
+              <button type="button" class="btn" id="btn-ai-clean" title="Remove background noise and room echo from this recording (DeepFilterNet3, on this computer)"><svg class="i"><use href="#i-sparkle"/></svg>Clean up</button>
+              <select id="ai-clean-strength" class="select-input ai-strength" aria-label="How much noise to remove">
+                <option value="100">Remove all the noise it can</option>
+                <option value="18" selected>Strong: keeps a trace of the room</option>
+                <option value="10">Gentle</option>
+              </select>
+              <button type="button" class="btn" id="btn-ai-transcribe" title="Write down what this recording says, word by word (Whisper, on this computer)"><svg class="i"><use href="#i-text"/></svg>Transcribe</button>
+              <span class="muted ai-status" id="ai-status" aria-live="polite"></span>
+              <div class="progress-wrap ai-progress" id="ai-progress">
+                <div class="progress-bar"><div class="progress-fill" id="ai-progress-fill"></div></div>
+                <span class="progress-text" id="ai-progress-text"></span>
+              </div>
+            </div>
+            <p class="drop-hint muted">Drop a WAV, MP3, OGG, M4A or WebM file anywhere on the window to use it.</p>
+          </div>
+          <!-- AI edition: the transcript; editing the words edits the voice -->
+          <div class="card transcript-card ai-only" id="transcript-card" hidden>
+            <div class="transcript-head">
+              <div>
+                <h3>Transcript</h3>
+                <p class="muted" id="transcript-meta"></p>
+              </div>
+              <div class="transcript-actions">
+                <button type="button" class="btn btn-sm" id="btn-tr-cut" title="Cut the selected words out of the voice (Delete); what follows moves up" disabled><svg class="i"><use href="#i-scissors"/></svg>Cut words</button>
+                <button type="button" class="btn btn-sm" id="btn-tr-fillers" title="Cut every um, uh, er and hmm">Remove ums</button>
+                <button type="button" class="btn btn-sm" id="btn-tr-pauses" title="Shorten every pause longer than 0.8 s to 0.6 s">Shorten pauses</button>
+                <button type="button" class="btn btn-sm" id="btn-tr-copy" title="Copy the words that play to the clipboard"><svg class="i"><use href="#i-copy"/></svg>Copy text</button>
+              </div>
+            </div>
+            <div class="transcript-words" id="transcript-words" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Transcript. Click a word to play from there; select words and press Delete to cut them."></div>
+            <p class="muted transcript-hint">Click a word to play from there. Drag across words (or Shift+click) to select them, then press <kbd>Delete</kbd> to cut them: the rest of the voice closes the gap. Cut words stay greyed out; Undo brings them back.</p>
+          </div>
+        </section>
+
+        <!-- Character / Effect / Space / Background tabs: preset library for the selected layer -->
+        <section class="pane" data-pane="library" id="pane-library" role="tabpanel" hidden>
+          <div class="lib-head">
+            <h2 id="library-title">Choose a character</h2>
+            <div class="chips" id="preset-tabs" role="group" aria-label="Categories"></div>
+            <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="preset-search" placeholder="Search" aria-label="Search presets"></label>
+          </div>
+          <div class="preset-grid" id="preset-grid"></div>
+          <p class="muted empty-results" id="preset-empty" hidden>No presets match your search.</p>
+        </section>
+
+        <!-- Output tab -->
+        <section class="pane" data-pane="output" id="pane-output" role="tabpanel" hidden>
+          <div class="card export-card">
+            <h2>Export</h2>
+            <p class="muted">Renders the whole mix on this computer, exactly as you hear it, then downloads it.</p>
+            <div class="form-grid">
+              <label for="export-format">Format</label>
+              <select id="export-format" class="select-input">
+                <option value="mp3">MP3</option>
+                <option value="wav">WAV (16-bit, uncompressed)</option>
+              </select>
+              <label for="export-bitrate">MP3 quality</label>
+              <select id="export-bitrate" class="select-input">
+                <option value="128">128 kbps · smallest</option>
+                <option value="192" selected>192 kbps · recommended</option>
+                <option value="256">256 kbps</option>
+                <option value="320">320 kbps · best</option>
+              </select>
+              <label for="export-channels">Channels</label>
+              <select id="export-channels" class="select-input">
+                <option value="stereo" selected>Stereo</option>
+                <option value="mono">Mono</option>
+              </select>
+              <label for="export-rate">Sample rate</label>
+              <select id="export-rate" class="select-input">
+                <option value="44100" selected>44.1 kHz · music, podcasts</option>
+                <option value="48000">48 kHz · video</option>
+              </select>
+              <label for="export-bits">WAV bit depth</label>
+              <select id="export-bits" class="select-input">
+                <option value="16" selected>16-bit · smaller</option>
+                <option value="24">24-bit · for further editing</option>
+              </select>
+              <label for="export-filename">File name</label>
+              <input type="text" id="export-filename" class="text-input" value="voice-fx-mix" placeholder="voice-fx-mix">
+              <label for="export-folder-pick">Save to</label>
+              <div class="save-to">
+                <span class="save-to-name" id="export-folder-name">Your browser's download folder</span>
+                <button type="button" class="btn btn-sm" id="export-folder-pick" hidden>Choose folder…</button>
+                <button type="button" class="link-btn" id="export-folder-reset" hidden>Use downloads</button>
+              </div>
+              <label class="ai-only" for="btn-captions-srt" hidden>Captions</label>
+              <div class="save-to ai-only" hidden>
+                <button type="button" class="btn btn-sm" id="btn-captions-srt" title="Subtitles of the mix as a SubRip file (most video editors)">Save .srt</button>
+                <button type="button" class="btn btn-sm" id="btn-captions-vtt" title="Subtitles of the mix as a WebVTT file (web video)">Save .vtt</button>
+                <span class="muted" id="captions-note"></span>
+              </div>
+              <label for="export-loudness">Loudness</label>
+              <select id="export-loudness" class="select-input">
+                <option value="-14">−14 LUFS · streaming</option>
+                <option value="-16" selected>−16 LUFS · podcast, voice-over</option>
+                <option value="-19">−19 LUFS</option>
+                <option value="-23">−23 LUFS · broadcast (EBU R128)</option>
+                <option value="peak">Loudest peak at −1 dB</option>
+                <option value="off">Off · as mixed</option>
+              </select>
+              <span></span>
+              <p class="loud-info" id="export-loudness-info" aria-live="polite"></p>
+            </div>
+            <div class="export-bottom">
+              <span class="muted" id="export-summary"></span>
+              <button type="button" class="btn btn-primary btn-lg" id="btn-export-card"><svg class="i"><use href="#i-download"/></svg><span id="label-export-card">Export MP3</span></button>
+            </div>
+            <div class="progress-wrap export-inline" id="export-inline">
+              <div class="progress-bar"><div class="progress-fill" id="export-inline-fill"></div></div>
+              <span class="progress-text" id="export-inline-text"></span>
+              <button type="button" class="link-btn export-cancel" hidden>Cancel</button>
+            </div>
+            <div class="voice-exports">
+              <div class="ve-top">
+                <div>
+                  <h3>Each voice on its own</h3>
+                  <p class="muted">Just that voice with its character, effect and the room, without the background sounds. Starts right away.</p>
+                </div>
+                <button type="button" class="btn" id="btn-export-all" title="One .zip with the whole mix and every voice as its own file"><svg class="i"><use href="#i-download"/></svg><span>All files (.zip)</span></button>
+              </div>
+              <div class="ve-list" id="voice-export-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Settings for the selected tab (panels are built by app.js) -->
+      <aside class="inspector" id="inspector" aria-label="Settings">
+        <div class="insp-panel" data-tab="source" id="insp-source" hidden>
+          <div class="insp-head">
+            <span class="kicker">Source settings</span>
+            <h3 class="insp-title" id="source-insp-title">Voice 1</h3>
+            <p class="insp-desc" id="source-insp-desc">Its recording, its name and when it starts. The microphone settings are used for the next recording.</p>
+          </div>
+          <div class="insp-sec-h">This voice</div>
+          <div class="group">
+            <div class="row name-row"><label for="voice-name">Name</label><input type="text" id="voice-name" class="text-input" maxlength="40" autocomplete="off"></div>
+            <div class="param-row" data-voice-ctrl="start">
+              <label class="param-label" for="voice-start"><span>Starts at<small class="param-from">on the timeline</small></span></label>
+              <div class="slider"><input type="range" id="voice-start" class="param-slider" min="0" max="30" step="0.05" value="0"></div>
+              <span class="param-value" id="voice-start-val">0 s</span>
+              <span></span>
+            </div>
+            <label class="row switch-row"><span><b>Mute</b><small>Silent in the preview and the mix</small></span><input type="checkbox" id="chk-voice-mute" class="switch"></label>
+          </div>
+          <div class="insp-sec-h">Microphone</div>
+          <div class="group">
+            <div class="row row-wide">
+              <select id="mic-select" class="select-input" aria-label="Microphone">
+                <option value="default">Default microphone</option>
+              </select>
+              <button type="button" class="icon-btn" id="btn-refresh-mics" title="Refresh the microphone list" aria-label="Refresh the microphone list"><svg class="i"><use href="#i-refresh"/></svg></button>
+            </div>
+          </div>
+          <div class="insp-sec-h">Cleanup</div>
+          <div class="group">
+            <label class="row switch-row"><span><b>Noise suppression</b><small>Removes steady background noise, but dulls the voice a little</small></span><input type="checkbox" id="chk-ns" class="switch"></label>
+            <label class="row switch-row"><span><b>Echo cancellation</b><small>For speakers instead of headphones</small></span><input type="checkbox" id="chk-ec" class="switch"></label>
+            <label class="row switch-row"><span><b>Auto gain</b><small>Evens out your level while you talk</small></span><input type="checkbox" id="chk-agc" class="switch"></label>
+          </div>
+          <div class="insp-sec-h ai-only" hidden>AI models</div>
+          <div class="group ai-only ai-models" hidden>
+            <div class="row ai-folder-row">
+              <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>
+              <span class="ai-folder-name" id="ai-folder-name">No folder chosen</span>
+              <button type="button" class="btn btn-sm" id="btn-ai-folder">Choose folder…</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary ai-allow" id="btn-ai-allow" hidden>Allow access to the folder</button>
+            <ul class="ai-feature-list" id="ai-features"></ul>
+            <p class="note ai-hint" id="ai-hint" role="status" hidden></p>
+            <p class="note" id="ai-gpu"></p>
+            <p class="note">The models stay in their folder on this computer (<code>tools/get-ai-models.js</code> downloads them). <button type="button" class="link-btn" id="btn-ai-files">Choose the files instead</button></p>
+            <input type="file" id="ai-files-input" multiple hidden>
+          </div>
+          <p class="note">Trim the start and end of the recording by dragging the yellow handles on the waveform, or with the sliders under it. Everything else happens in the other tabs.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Short messages with an action (Undo, Restore); role=status so screen readers announce them -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-text" id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action" hidden></button>
+    <button type="button" class="toast-close" id="toast-close" aria-label="Dismiss"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- About & Licenses Modal -->
+  <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-dialog">
+      <h2 id="about-title">About Voice FX Studio</h2>
+      <p class="about-version">Version <span id="app-version"></span></p>
+      <p>
+        <strong>Voice FX Studio</strong> is a self-contained, 100% offline voice effects and sound scene app.
+        Recording, pitch and formant processing, background sound synthesis and MP3 encoding all run inside your browser. No audio or data ever leaves your computer.
+      </p>
+      <ul>
+        <li><strong>Layers:</strong> the tabs are the layers. Pick a Character (or one of the 4 voices: 2 female, 2 male), an Expression (Sad, Yelling, Happy, Whispering...), an Effect, a Space and up to 10 Background sounds and they stack. Each tab shows every setting that layer controls; a preset only sets their starting values.</li>
+        <li><strong>Stacked voices:</strong> Add voice puts another person on the timeline (up to 6), talking at the same time. Each voice has its own recording, Character, Expression, Effect, level and pan. Drag a voice to change when it starts, drag its grip to reorder the voices, and drag the bars under a clip to apply an effect to part of it only. Export the whole mix, or each voice on its own.</li>
+        <li><strong>Places:</strong> every voice is in the shared place (one Space and Background, like people in one room) unless you give it a place of its own in the Space or Background tab, for example someone calling from an airport.</li>
+        <li><strong>Sessions</strong> keep the whole project, recordings included, in this browser or as a <code>.vfxsession</code> file. Presets keep effects only, never recordings.</li>
+        <li><strong>Your changes</strong> are marked with a blue dot, and the slider shows a tick at the preset's value. Double-click a slider, or use its reset button, to go back to the preset's value.</li>
+        <li><strong>Keyboard shortcuts:</strong> <kbd>Space</kbd> plays or pauses, <kbd>R</kbd> starts or stops recording, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redoes. On the timeline ruler the arrow keys move the playhead; on a voice's clip they move the voice (<kbd>Shift</kbd>: by a second). Clips: <kbd>S</kbd> splits the selected voice at the playhead, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> copy, cut and paste the selected clip (at the playhead, in its own voice), <kbd>Delete</kbd> deletes it; drag a clip to move it, or its ends to trim it. Click a setting's value to type one.
+          <label class="row switch-row shortcut-switch"><span><b>Single-key shortcuts</b><small>Turn off if you use speech input or press keys by accident</small></span><input type="checkbox" id="chk-shortcuts" class="switch" checked></label></li>
+        <li><strong>Shareable presets:</strong> save mixes in your browser, or share them as a <code>.json</code> file coworkers can import.</li>
+      </ul>
+      <details class="troubleshooting">
+        <summary><strong>Troubleshooting</strong></summary>
+        <ul>
+          <li><strong>The microphone does not work:</strong> click the icon at the left of the address bar and allow the microphone for this page, check the microphone list in the Source tab, and close other apps that use it.</li>
+          <li><strong>A file does not import:</strong> WAV, MP3, OGG, FLAC, M4A and WebM work, up to 400 MB; one voice keeps up to 20 minutes.</li>
+          <li><strong>Where your work is kept:</strong> sessions and the autosave live in this browser's storage for local pages, so clearing the browser's data deletes them, and another browser does not see them. Use <em>Save file</em> for a copy you keep.</li>
+          <li><strong>Something went wrong:</strong> the red message has a <em>Copy details</em> button; paste what it copies (no recordings, no file names) when you ask for help.</li>
+        </ul>
+      </details>
+      <div class="your-data">
+        <strong>Your data</strong>
+        <p>Everything stays on this computer. Saved sessions, the autosave, your presets and settings are kept in this browser's storage for local pages<span id="storage-info-about"></span>.</p>
+        <button type="button" class="btn btn-sm btn-danger" id="btn-delete-data">Delete everything this app keeps in this browser</button>
+      </div>
+      <div class="sound-credits" id="sound-credits" hidden>
+        <strong>Sound recordings (Full edition):</strong>
+        <ul id="sound-credits-list"></ul>
+      </div>
+      <div class="sound-credits ai-only" id="ai-credits" hidden>
+        <strong>AI models (AI edition), read from the AI models folder:</strong>
+        <ul id="ai-credits-list"></ul>
+        <p>They run in this browser with <strong>ONNX Runtime Web 1.31.1</strong> by Microsoft (MIT licence), which is in this file unmodified as its own marked <code>&lt;script id="vfx-ort-runtime"&gt;</code>.</p>
+      </div>
+      <div class="licenses">
+        <p>Voice FX Studio by Marco Gonzalez. Original application code: MIT License.</p>
+        <p>
+          <strong>Third-party software:</strong> MP3 encoding uses <strong>lamejs 1.2.1</strong> by zhuker (<a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener noreferrer">github.com/zhuker/lamejs</a>), a JavaScript port of the LAME encoder by the LAME Project (<a href="https://lame.sourceforge.io" target="_blank" rel="noopener noreferrer">lame.sourceforge.io</a>), under the GNU Lesser General Public License 3.0, which adds permissions to the GNU General Public License 3.0. It is in this file, unmodified, as its own marked <code>&lt;script id="lamejs-lgpl-block"&gt;</code>, which you may inspect or replace with another version.
+        </p>
+        <div class="license-buttons" role="group" aria-label="Licence texts">
+          <button type="button" class="btn btn-sm" data-license="license-project" aria-expanded="false">Voice FX Studio (MIT)</button>
+          <button type="button" class="btn btn-sm" data-license="license-lgpl" aria-expanded="false">GNU LGPL 3.0</button>
+          <button type="button" class="btn btn-sm" data-license="license-gpl" aria-expanded="false">GNU GPL 3.0</button>
+          <button type="button" class="btn btn-sm" data-license="license-notices" aria-expanded="false">All third-party notices</button>
+          <button type="button" class="btn btn-sm ai-only" data-license="license-ort" aria-expanded="false" hidden>ONNX Runtime (MIT)</button>
+        </div>
+        <pre class="license-text" id="license-text" tabindex="0" hidden></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btn-close-about">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI edition: a voice from text -->
+  <div class="modal-backdrop" id="tts-modal" role="dialog" aria-modal="true" aria-labelledby="tts-title">
+    <div class="modal-dialog tts-dialog">
+      <h2 id="tts-title">New voice from text</h2>
+      <label class="tts-label" for="tts-text">What it says</label>
+      <textarea id="tts-text" class="text-input tts-text" rows="5" maxlength="5000" placeholder="Type what the voice should say."></textarea>
+      <div class="form-grid tts-grid">
+        <label for="tts-voice">Voice</label>
+        <select id="tts-voice" class="select-input"></select>
+        <label for="tts-speed">Speed</label>
+        <div class="tts-speed"><input type="range" id="tts-speed" class="range" min="0.7" max="1.3" step="0.05" value="1"><span class="num" id="tts-speed-val">1.00×</span></div>
+      </div>
+      <p class="muted">English, American or British. The voice is made on this computer (Kokoro), then added to the timeline at the playhead as a voice of its own, ready for any effect.</p>
+      <div class="progress-wrap" id="tts-progress">
+        <div class="progress-bar"><div class="progress-fill" id="tts-progress-fill"></div></div>
+        <span class="progress-text" id="tts-progress-text"></span>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-tts-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-tts-go"><svg class="i"><use href="#i-chat"/></svg>Make the voice</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/lame.all.js"></script>
+  <script src="js/dsp.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/worker.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/loudness.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

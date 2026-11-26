@@ -1,0 +1,437 @@
+{
+  "note": "AI models for VoiceFX-AI.html. tools/get-ai-models.js downloads these into one folder (default ai-models/) and checks each file; the app reads that folder. All files are pinned to a commit.",
+  "models": [
+    {
+      "id": "cleanup",
+      "name": "DeepFilterNet3",
+      "use": "AI cleanup (noise and room echo removal)",
+      "folder": "cleanup",
+      "license": "MIT OR Apache-2.0",
+      "source": "https://github.com/Rikorose/DeepFilterNet",
+      "commit": "7b14b895fe7fc42cab72b4a4c1e49c982bd6404b",
+      "credit": "DeepFilterNet3 by Hendrik Schröter, Tobias Rosenkranz, Alberto N. Escalante-B. and Andreas Maier (MIT OR Apache-2.0)",
+      "files": [
+        {
+          "to": "DeepFilterNet3_onnx.tar.gz",
+          "path": "models/DeepFilterNet3_onnx.tar.gz",
+          "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/models/DeepFilterNet3_onnx.tar.gz",
+          "size": 7983136,
+          "gitSha1": "1c4f4ffe1015fbb4541433cf291234ca32338871",
+          "extract": true
+        },
+        {
+          "to": "LICENSE-MIT",
+          "path": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/LICENSE-MIT",
+          "size": 1083,
+          "gitSha1": "16974dce46da311c7fd8d30f04362ca0ad03a8ca"
+        },
+        {
+          "to": "LICENSE-APACHE",
+          "path": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/7b14b895fe7fc42cab72b4a4c1e49c982bd6404b/LICENSE-APACHE",
+          "size": 10837,
+          "gitSha1": "9bc871371b0ccae4563f0353dd6024db299b80e0"
+        }
+      ]
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper large-v3-turbo",
+      "use": "Transcripts with word timing",
+      "folder": "whisper-large-v3-turbo",
+      "license": "MIT",
+      "source": "https://huggingface.co/openai/whisper-large-v3-turbo (ONNX: https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped)",
+      "commit": "b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a",
+      "credit": "Whisper large-v3-turbo by OpenAI (MIT); ONNX conversion by Hugging Face onnx-community",
+      "files": [
+        {
+          "to": "config.json",
+          "path": "config.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/config.json",
+          "size": 1330,
+          "gitSha1": "47ab104b673fad4010d943499cbe7d588313d327"
+        },
+        {
+          "to": "generation_config.json",
+          "path": "generation_config.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/generation_config.json",
+          "size": 3797,
+          "gitSha1": "7070fce8b829343e6c95a06af1e73988f65d7fe0"
+        },
+        {
+          "to": "preprocessor_config.json",
+          "path": "preprocessor_config.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/preprocessor_config.json",
+          "size": 340,
+          "gitSha1": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+        },
+        {
+          "to": "tokenizer.json",
+          "path": "tokenizer.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/tokenizer.json",
+          "size": 2480645,
+          "gitSha1": "e08f6459ce450dc8547e6acb2e42fd724f082632"
+        },
+        {
+          "to": "tokenizer_config.json",
+          "path": "tokenizer_config.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/tokenizer_config.json",
+          "size": 282843,
+          "gitSha1": "06ffdc8308eae6bb7bd1fdd81e94b0a881a539ab"
+        },
+        {
+          "to": "vocab.json",
+          "path": "vocab.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/vocab.json",
+          "size": 1036558,
+          "gitSha1": "0f3456460629e21d559c6daa23ab6ce3644e8271"
+        },
+        {
+          "to": "added_tokens.json",
+          "path": "added_tokens.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/added_tokens.json",
+          "size": 34648,
+          "gitSha1": "1b33526d33aaa60d79f78ae8651dae50b730185a"
+        },
+        {
+          "to": "special_tokens_map.json",
+          "path": "special_tokens_map.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/special_tokens_map.json",
+          "size": 2186,
+          "gitSha1": "312bc106291bb51bf2cc1648df070bef963a0639"
+        },
+        {
+          "to": "normalizer.json",
+          "path": "normalizer.json",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/normalizer.json",
+          "size": 52666,
+          "gitSha1": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0"
+        },
+        {
+          "to": "onnx/encoder_model_fp16.onnx",
+          "path": "onnx/encoder_model_fp16.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/onnx/encoder_model_fp16.onnx",
+          "size": 1274403767,
+          "sha256": "45ff31e8776048fe802d293375060f3b801763c33393066a7e997c77604b5d10"
+        },
+        {
+          "to": "onnx/decoder_model_merged_fp16.onnx",
+          "path": "onnx/decoder_model_merged_fp16.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/onnx/decoder_model_merged_fp16.onnx",
+          "size": 344288457,
+          "sha256": "4ed6335ca4c12afe33390a228615c7ca50449f953dddb2d41eb12e875504c621"
+        }
+      ]
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M v1.0",
+      "use": "Text-to-speech voices",
+      "folder": "kokoro-82m",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M (ONNX: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)",
+      "commit": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+      "credit": "Kokoro-82M by hexgrad (Apache-2.0); ONNX conversion by Hugging Face onnx-community",
+      "files": [
+        {
+          "to": "config.json",
+          "path": "config.json",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/config.json",
+          "size": 44,
+          "gitSha1": "790faf216e7e3f490e71e8bc80df79ed8941101c"
+        },
+        {
+          "to": "tokenizer.json",
+          "path": "tokenizer.json",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/tokenizer.json",
+          "size": 3497,
+          "gitSha1": "4280f55fc1c32211bc9bb4d55545759a00054ecd"
+        },
+        {
+          "to": "tokenizer_config.json",
+          "path": "tokenizer_config.json",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/tokenizer_config.json",
+          "size": 113,
+          "gitSha1": "5c81e9a3a06db9139900d6ee5b60e8bb701ccb0b"
+        },
+        {
+          "to": "onnx/model.onnx",
+          "path": "onnx/model.onnx",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model.onnx",
+          "size": 325532232,
+          "sha256": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb"
+        },
+        {
+          "to": "voices/af_alloy.bin",
+          "path": "voices/af_alloy.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_alloy.bin",
+          "size": 522240,
+          "sha256": "c4a6b876047fd7fb472edf4ebd63cfac7c3b958a7cae7c106e8f038ca6308c45"
+        },
+        {
+          "to": "voices/af_aoede.bin",
+          "path": "voices/af_aoede.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_aoede.bin",
+          "size": 522240,
+          "sha256": "4a004c33430762e2461eedb2013fad808ef4ab3121f5300f554476caf58d8361"
+        },
+        {
+          "to": "voices/af_bella.bin",
+          "path": "voices/af_bella.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_bella.bin",
+          "size": 522240,
+          "sha256": "f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b"
+        },
+        {
+          "to": "voices/af_heart.bin",
+          "path": "voices/af_heart.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_heart.bin",
+          "size": 522240,
+          "sha256": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
+        },
+        {
+          "to": "voices/af_jessica.bin",
+          "path": "voices/af_jessica.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_jessica.bin",
+          "size": 522240,
+          "sha256": "a240a5e3c15b43563d6e923bdca8ef5613a23471d9b77653694012435df23bd8"
+        },
+        {
+          "to": "voices/af_kore.bin",
+          "path": "voices/af_kore.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_kore.bin",
+          "size": 522240,
+          "sha256": "9be5221b6a941c04b561959b8ff0b06e809444dcc4ab7e75a7b23606f691819e"
+        },
+        {
+          "to": "voices/af_nicole.bin",
+          "path": "voices/af_nicole.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_nicole.bin",
+          "size": 522240,
+          "sha256": "cd2191ab31b914ed7b318416b0e4440fdf392ddad9106a060819aa600a64f59a"
+        },
+        {
+          "to": "voices/af_nova.bin",
+          "path": "voices/af_nova.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_nova.bin",
+          "size": 522240,
+          "sha256": "18778272caa0d0eebaea251c35fd635f038434f9eee5e691d02a174bd328414f"
+        },
+        {
+          "to": "voices/af_river.bin",
+          "path": "voices/af_river.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_river.bin",
+          "size": 522240,
+          "sha256": "00a2bcf82b1d86e8f19902ede58c65ccf6c0e43b44b7d74fad54e5d8933c9c30"
+        },
+        {
+          "to": "voices/af_sarah.bin",
+          "path": "voices/af_sarah.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_sarah.bin",
+          "size": 522240,
+          "sha256": "4409fbc125afabacc615d94db5398d847006a737b0247d6892b7a9a0007a2f0a"
+        },
+        {
+          "to": "voices/af_sky.bin",
+          "path": "voices/af_sky.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/af_sky.bin",
+          "size": 522240,
+          "sha256": "4435255c9744f3f31659e0d714ab7689bf65d9e77ec1cce060f083912614f0b9"
+        },
+        {
+          "to": "voices/am_adam.bin",
+          "path": "voices/am_adam.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_adam.bin",
+          "size": 522240,
+          "sha256": "162b035ed91cfc48b6046982184c645f72edcdd1b82843347f605d7bf7b15716"
+        },
+        {
+          "to": "voices/am_echo.bin",
+          "path": "voices/am_echo.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_echo.bin",
+          "size": 522240,
+          "sha256": "3968b92c3c4cd1c4416dbded36c13eaa388a90d5788d02a13e4d781f5f8cf3c3"
+        },
+        {
+          "to": "voices/am_eric.bin",
+          "path": "voices/am_eric.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_eric.bin",
+          "size": 522240,
+          "sha256": "e8b5be17edd1e3636901ce7598baafe2dc8dd8ff707a0c23bf9e461add7e2832"
+        },
+        {
+          "to": "voices/am_fenrir.bin",
+          "path": "voices/am_fenrir.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_fenrir.bin",
+          "size": 522240,
+          "sha256": "c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43"
+        },
+        {
+          "to": "voices/am_liam.bin",
+          "path": "voices/am_liam.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_liam.bin",
+          "size": 522240,
+          "sha256": "52403be32fd047c6a44517cb0bcd6b134f2a18baa73e70ef41651e0eab921ade"
+        },
+        {
+          "to": "voices/am_michael.bin",
+          "path": "voices/am_michael.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_michael.bin",
+          "size": 522240,
+          "sha256": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+        },
+        {
+          "to": "voices/am_onyx.bin",
+          "path": "voices/am_onyx.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_onyx.bin",
+          "size": 522240,
+          "sha256": "da5d135b424164916d75a68ffb4c2abce3d7d5ccc82dd1ee6cf447ce286145e6"
+        },
+        {
+          "to": "voices/am_puck.bin",
+          "path": "voices/am_puck.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_puck.bin",
+          "size": 522240,
+          "sha256": "fcf73c989033e9233e0b98713eca600c8c74dcc1614b37009d5450ff4a2274a0"
+        },
+        {
+          "to": "voices/am_santa.bin",
+          "path": "voices/am_santa.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/am_santa.bin",
+          "size": 522240,
+          "sha256": "61150cf726ab6c5ed7a99f90a304f91f5a72c00c592e89ec94e5df11c319227a"
+        },
+        {
+          "to": "voices/bf_alice.bin",
+          "path": "voices/bf_alice.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bf_alice.bin",
+          "size": 522240,
+          "sha256": "08afa6ba24da61ea5e8efa139e5aadc938d83f0a6da5a900adaf763ac1da5573"
+        },
+        {
+          "to": "voices/bf_emma.bin",
+          "path": "voices/bf_emma.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bf_emma.bin",
+          "size": 522240,
+          "sha256": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"
+        },
+        {
+          "to": "voices/bf_isabella.bin",
+          "path": "voices/bf_isabella.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bf_isabella.bin",
+          "size": 522240,
+          "sha256": "3754352c4aaa46d17f27654ab7518d65b62ad6163a0f55a5f4330c2da2c4e94f"
+        },
+        {
+          "to": "voices/bf_lily.bin",
+          "path": "voices/bf_lily.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bf_lily.bin",
+          "size": 522240,
+          "sha256": "5e0ee32ebe64a467124976b14e69590746f1c4ce41a12b587a50c862edfea335"
+        },
+        {
+          "to": "voices/bm_daniel.bin",
+          "path": "voices/bm_daniel.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bm_daniel.bin",
+          "size": 522240,
+          "sha256": "6b3194bbceffb746733cbc22c8f593dd44e401a71d53895a2dca891bc595a1e8"
+        },
+        {
+          "to": "voices/bm_fable.bin",
+          "path": "voices/bm_fable.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bm_fable.bin",
+          "size": 522240,
+          "sha256": "f889083196807b4adb15e9204252165f503b8d33d3982e681c52443c49d798f1"
+        },
+        {
+          "to": "voices/bm_george.bin",
+          "path": "voices/bm_george.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bm_george.bin",
+          "size": 522240,
+          "sha256": "c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc"
+        },
+        {
+          "to": "voices/bm_lewis.bin",
+          "path": "voices/bm_lewis.bin",
+          "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/bm_lewis.bin",
+          "size": 522240,
+          "sha256": "b8f671cef828c30e66fdf0b0756a76bba58f6bb3398cbbf27058642acbcedb97"
+        }
+      ]
+    },
+    {
+      "id": "lexicon",
+      "name": "misaki pronunciation dictionaries",
+      "use": "How the text-to-speech voices say English words",
+      "folder": "pronunciation",
+      "license": "Apache-2.0",
+      "source": "https://github.com/hexgrad/misaki",
+      "commit": "fba1236595f2d2bf21d414ba6e57d25256afada3",
+      "credit": "misaki English lexicons by hexgrad (Apache-2.0)",
+      "files": [
+        {
+          "to": "us_gold.json",
+          "path": "misaki/data/us_gold.json",
+          "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/us_gold.json",
+          "size": 3000469,
+          "gitSha1": "8ef4bdc43cf8e29a8d259e674f3c3d60e1b0376b"
+        },
+        {
+          "to": "us_silver.json",
+          "path": "misaki/data/us_silver.json",
+          "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/us_silver.json",
+          "size": 3099517,
+          "gitSha1": "121ba0c4a4ed40d284a58f9fd1fcaa2003613df0"
+        },
+        {
+          "to": "gb_gold.json",
+          "path": "misaki/data/gb_gold.json",
+          "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/gb_gold.json",
+          "size": 2838552,
+          "gitSha1": "8c7de92c8bf311dcd145fdde163a9d43ffa7d08a"
+        },
+        {
+          "to": "gb_silver.json",
+          "path": "misaki/data/gb_silver.json",
+          "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/misaki/data/gb_silver.json",
+          "size": 3663898,
+          "gitSha1": "9c9d24390be5cda8a6c102d845ab012fe3d2ae4b"
+        },
+        {
+          "to": "LICENSE-misaki",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/hexgrad/misaki/fba1236595f2d2bf21d414ba6e57d25256afada3/LICENSE",
+          "size": 11357,
+          "gitSha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+        }
+      ]
+    },
+    {
+      "id": "g2p",
+      "name": "g2p_en",
+      "use": "Pronunciation of words missing from the dictionaries",
+      "folder": "pronunciation",
+      "license": "Apache-2.0",
+      "source": "https://github.com/Kyubyong/g2p",
+      "commit": "c6439c274c42b9724a7fee1dc07ca6a4c68a0538",
+      "credit": "g2p_en by Kyubyong Park and Jongseok Kim (Apache-2.0)",
+      "files": [
+        {
+          "to": "checkpoint20.npz",
+          "path": "g2p_en/checkpoint20.npz",
+          "url": "https://raw.githubusercontent.com/Kyubyong/g2p/c6439c274c42b9724a7fee1dc07ca6a4c68a0538/g2p_en/checkpoint20.npz",
+          "size": 3342298,
+          "gitSha1": "b0722a8d110df576fbd08b7a17335ad1d45d00db"
+        },
+        {
+          "to": "LICENSE-g2p_en",
+          "path": "LICENSE.txt",
+          "url": "https://raw.githubusercontent.com/Kyubyong/g2p/c6439c274c42b9724a7fee1dc07ca6a4c68a0538/LICENSE.txt",
+          "size": 11357,
+          "gitSha1": "8dada3edaf50dbc082c9a125058f25def75e625a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# ONNX Runtime Web stays byte-for-byte as published (no line-ending conversion on checkout): its README lists the
+# files' checksums
+src/vendor/onnxruntime-web/** -text

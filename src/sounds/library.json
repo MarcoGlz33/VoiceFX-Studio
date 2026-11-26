@@ -1,0 +1,576 @@
+{
+  "sounds": [
+    {
+      "kind": "scene",
+      "id": "airplane-cabin",
+      "file": "scene/airplane-cabin.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Plane Landing",
+        "author": "courter",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/courter/sounds/447826/"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "airport-runway",
+      "file": "scene/airport-runway.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Start einer Airbus A320 (Air Berlin)",
+        "author": "Huhu Uet",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Start_einer_Airbus_A320_(Air_Berlin).ogg"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "airport-terminal",
+      "file": "scene/airport-terminal.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Sound inside Tocumen airport in Panama",
+        "author": "Wilfredor",
+        "source": "Wikimedia Commons",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sound_inside_Tocumen_airport_in_Panama.flac"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "cafe",
+      "file": "scene/cafe.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Coffee Shop at the Capucins",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "campfire",
+      "file": "scene/campfire.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Fire, Foley",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/fire-foley-s3322.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "city-street",
+      "file": "scene/city-street.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Little Parisian Street",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/little-parisian-street-s1713.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "clock-ticking",
+      "file": "scene/clock-ticking.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "WWS Wall clock with weight ticking",
+        "author": "Work With Sounds / Technical Museum of Slovenia",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:WWS_Wallclockwithweightticking.ogg"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "command-center",
+      "file": "scene/command-center.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Command Center (Loopable)",
+        "author": "running_skyward",
+        "source": "Freesound",
+        "license": "CC BY 4.0",
+        "page": "https://freesound.org/people/running_skyward/sounds/871950/"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "concert",
+      "file": "scene/concert.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "distant concert, traffic, city hum in city center Vilnius Lithuania",
+        "author": "sodassounds",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/sodassounds/sounds/393336/"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "construction",
+      "file": "scene/construction.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Busy Construction Interior Tall Building",
+        "author": "abouch",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/ABouch/sounds/181185/"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "crowd-chatter",
+      "file": "scene/crowd-chatter.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Walla Group: Averages Discussions",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/walla-group-averages-discussions-s0684.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "dog-barking",
+      "file": "scene/dog-barking.mp3",
+      "mode": "events",
+      "split": 0.3,
+      "burst": [
+        1,
+        4
+      ],
+      "within": [
+        0.15,
+        0.45
+      ],
+      "between": [
+        1.2,
+        3.5
+      ],
+      "credit": {
+        "title": "Barking Dog Inside",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/barking-dog-inside-s0112.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "fan",
+      "file": "scene/fan.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Fan (Gravity Sound)",
+        "author": "Gravity Sound",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fan_(Gravity_Sound).wav"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "forest",
+      "file": "scene/forest.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Forest",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/forest-s0100.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "heart-monitor",
+      "file": "scene/heart-monitor.mp3",
+      "mode": "events",
+      "split": 0.3,
+      "burst": [
+        1,
+        1
+      ],
+      "within": [
+        0,
+        0
+      ],
+      "between": [
+        0.57,
+        0.6
+      ],
+      "credit": {
+        "title": "67 Hz electrocardiogram",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/67-hz-electrocardiogram-s0456.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "helicopter",
+      "file": "scene/helicopter.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Two helicopters flying",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/two-helicopters-flying-s0861.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "hospital-hallway",
+      "file": "scene/hospital-hallway.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Motherhood: Corridor",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/motherhood-corridor-s0874.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "keyboard-typing",
+      "file": "scene/keyboard-typing.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Quick Keyboard",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/quick-keyboard-s1734.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "living-room-tv",
+      "file": "scene/living-room-tv.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "22. Washing dishes, heard from living room, Hercule Poirot in tv",
+        "author": "mathiaslyhne1",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/mathiaslyhne1/sounds/760987/"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "night",
+      "file": "scene/night.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Evening in Gironde, France",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/evening-in-gironde-france-s1066.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "ocean",
+      "file": "scene/ocean.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Small Waves Facing the Ocean",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/small-waves-facing-the-ocean-s1046.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "phone-ringing",
+      "file": "scene/phone-ringing.mp3",
+      "mode": "events",
+      "split": 0.8,
+      "burst": [
+        1,
+        1
+      ],
+      "within": [
+        0,
+        0
+      ],
+      "between": [
+        2.5,
+        4.5
+      ],
+      "credit": {
+        "title": "Landline Ringtone",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/landline-ringtone-s0063.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "rain",
+      "file": "scene/rain.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Summer Rain on Terrace",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/summer-rain-on-terrace-s1019.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "restaurant",
+      "file": "scene/restaurant.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Restaurant",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/restaurant-s0624.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "siren",
+      "file": "scene/siren.mp3",
+      "mode": "events",
+      "split": 1,
+      "burst": [
+        1,
+        1
+      ],
+      "within": [
+        0,
+        0
+      ],
+      "between": [
+        3,
+        7
+      ],
+      "credit": {
+        "title": "Whelen",
+        "author": "Heggyhomolit",
+        "source": "Wikimedia Commons",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Whelen.ogg"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "stadium",
+      "file": "scene/stadium.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "WWS Football Austria vs. Sweden",
+        "author": "Work With Sounds / Torsten Nilsson",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "thunderstorm",
+      "file": "scene/thunderstorm.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "rbh-thunder-storm",
+        "author": "RHumphries",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Rhumphries_-_rbh-thunder-storm.ogg"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "train",
+      "file": "scene/train.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Eurostar car",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/eurostar-car-s0635.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "underwater",
+      "file": "scene/underwater.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Underwater",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/underwater-s3430.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "vacuum",
+      "file": "scene/vacuum.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Carpet vacuum cleaner",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/carpet-vacuum-cleaner-s2695.html"
+      }
+    },
+    {
+      "kind": "scene",
+      "id": "wind",
+      "file": "scene/wind.mp3",
+      "mode": "loop",
+      "credit": {
+        "title": "Strong Wind in a Village",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/strong-wind-in-a-village-s0625.html"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "air-horn",
+      "file": "stinger/air-horn.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Truck Horn",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/truck-horn-s2721.html"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "applause",
+      "file": "stinger/applause.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Applause: 600 People",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/applause-600-people-s0021.html"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "pa-chime",
+      "file": "stinger/pa-chime.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Moscow Metro Station/Escalator PA chime",
+        "author": "chungus43a",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/chungus43A/sounds/720566/"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "phone-hangup",
+      "file": "stinger/phone-hangup.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Dial Tone, Call Ends",
+        "author": "Joseph SARDIN",
+        "source": "BigSoundBank",
+        "license": "CC0 1.0",
+        "page": "https://bigsoundbank.com/dial-tone-call-ends-s2645.html"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "phone-pickup",
+      "file": "stinger/phone-pickup.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "phone pickup hangup",
+        "author": "kyles",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/kyles/sounds/637750/"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "record-scratch",
+      "file": "stinger/record-scratch.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Record Needle Scratches",
+        "author": "mikala_oidua",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/mikala_oidua/sounds/346817/"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "roger",
+      "file": "stinger/roger.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Radio Roger",
+        "author": "areniporgen",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/areniporgen/sounds/700160/"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "slide-whistle",
+      "file": "stinger/slide-whistle.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "slide_whistle_up_down_slow_01",
+        "author": "joedeshon",
+        "source": "Freesound",
+        "license": "CC BY 4.0",
+        "page": "https://freesound.org/people/joedeshon/sounds/79685/"
+      }
+    },
+    {
+      "kind": "stinger",
+      "id": "trailer-boom",
+      "file": "stinger/trailer-boom.mp3",
+      "mode": "once",
+      "credit": {
+        "title": "Stingers and Stabs 002",
+        "author": "overlookhotelrecords",
+        "source": "Freesound",
+        "license": "CC0 1.0",
+        "page": "https://freesound.org/people/OverlookHotelRecords/sounds/840805/"
+      }
+    }
+  ]
+}
